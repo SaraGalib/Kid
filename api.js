@@ -1,0 +1,37 @@
+// frontend/src/utils/api.js
+// Fetch wrapper — auto-attaches auth token, handles errors
+
+const BASE = import.meta.env.VITE_API_URL || '/api';
+
+function getToken() {
+  return localStorage.getItem('kidlink_token');
+}
+
+async function request(method, path, body) {
+  const token = getToken();
+  const res = await fetch(`${BASE}${path}`, {
+    method,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    ...(body ? { body: JSON.stringify(body) } : {}),
+  });
+
+  if (res.status === 401) {
+    localStorage.removeItem('kidlink_token');
+    window.location.href = '/login';
+    return;
+  }
+
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.message || data.error || 'Request failed');
+  return data;
+}
+
+export const api = {
+  get: (path) => request('GET', path),
+  post: (path, body) => request('POST', path, body),
+  put: (path, body) => request('PUT', path, body),
+  delete: (path) => request('DELETE', path),
+};
