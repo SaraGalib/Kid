@@ -35,7 +35,7 @@ fi
 # 4. Set your GitHub details
 # ──────────────────────────────────────────────────
 # EDIT THESE TWO LINES before running:
-GITHUB_USERNAME="your-github-username"
+GITHUB_USERNAME="sara"
 REPO_NAME="kidlink"
 # ──────────────────────────────────────────────────
 
